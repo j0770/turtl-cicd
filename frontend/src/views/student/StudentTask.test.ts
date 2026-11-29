@@ -15,7 +15,10 @@ vi.mock('@/components/shell/ShellView.vue', () => ({ default: { template: '<div 
 vi.mock('@/components/layouts/DefaultLayout.vue', () => ({
   default: { template: '<div><slot /></div>' }
 }))
-vi.mock('@/router', () => ({ default: {} }))
+vi.mock('@/stores/CatalogStore', () => ({
+  AcceptanceCriteriaType: { Disabled: 'DISABLED' },
+  QuestionType: {}
+}))
 vi.mock('vue-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('vue-router')>()),
   useRouter: () => ({})
