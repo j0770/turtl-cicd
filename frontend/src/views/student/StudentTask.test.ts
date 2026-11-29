@@ -1,5 +1,6 @@
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
 import StudentTask from './StudentTask.vue'
 
 const enrollmentStore = vi.hoisted(() => ({
@@ -11,7 +12,14 @@ vi.mock('@/stores/EnrollmentStore', () => ({
   useEnrollmentStore: () => enrollmentStore
 }))
 vi.mock('@/components/shell/ShellView.vue', () => ({ default: { template: '<div />' } }))
-vi.mock('vue-router', () => ({ useRouter: () => ({}) }))
+vi.mock('@/components/layouts/DefaultLayout.vue', () => ({
+  default: { template: '<div><slot /></div>' }
+}))
+vi.mock('@/router', () => ({ default: {} }))
+vi.mock('vue-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('vue-router')>()),
+  useRouter: () => ({})
+}))
 vi.mock('vue-toastification', () => ({ useToast: () => ({ error: vi.fn() }) }))
 
 describe('StudentTask estimated time', () => {
@@ -19,12 +27,12 @@ describe('StudentTask estimated time', () => {
     [20, true],
     [null, false]
   ])('renders the time estimate %s only when set', async (estimate, displayed) => {
-    const task = {
+    const task = reactive({
       title: 'Read a packet trace',
       description: 'Identify the request.',
       estimated_minutes: estimate,
       acceptance_criteria: { criteria_type: 'DISABLED' }
-    }
+    })
     enrollmentStore.getTask.mockReturnValue(task)
     enrollmentStore.getEnrollment.mockResolvedValue({
       classroom: { title: 'Networking', projects: [{ title: 'Basics', tasks: [task] }] }
