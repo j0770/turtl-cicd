@@ -9,19 +9,21 @@ class ClassroomTemplateModelTest(TestCase):
     def setUpTestData(cls):
 
         # we'll create 3 users: one student, one instructor and one administrator
-        User.objects.create_student("jack@doe.com", "12345678")
-        User.objects.create_instructor("john@doe.com", "12345678")
-        User.objects.create_administrator("sarah@doe.com", "12345678")
+        cls.student = User.objects.create_student("jack@doe.com", "12345678")
+        cls.instructor = User.objects.create_instructor("john@doe.com", "12345678")
+        cls.administrator = User.objects.create_administrator(
+            "sarah@doe.com", "12345678"
+        )
 
         # we'll create another instructor which does not have any classrooms
-        User.objects.create_instructor("max@doe.com", "12345678")
+        cls.other_instructor = User.objects.create_instructor("max@doe.com", "12345678")
 
     def test_permissions_create(self):
 
         # get our newly created test users
-        student = User.objects.get(id=1)
-        instructor = User.objects.get(id=2)
-        administrator = User.objects.get(id=3)
+        student = self.student
+        instructor = self.instructor
+        administrator = self.administrator
 
         # instructors and administrators can create classroom templates
         self.assertTrue(instructor.has_perm("catalog.add_classroom"))
@@ -32,10 +34,10 @@ class ClassroomTemplateModelTest(TestCase):
 
     def set_up_classroom(self):
 
-        student = User.objects.get(id=1)
-        instructor = User.objects.get(id=2)
-        administrator = User.objects.get(id=3)
-        instructor2 = User.objects.get(id=4)
+        student = self.student
+        instructor = self.instructor
+        administrator = self.administrator
+        instructor2 = self.other_instructor
 
         # let's create a new classroom
         classroom = Classroom.objects.create(title="Test Classroom Template")
