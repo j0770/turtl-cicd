@@ -203,6 +203,9 @@ function submitSolution() {
       <v-container fluid>
         <v-row>
           <v-col cols="6">
+            <p v-if="task.estimated_minutes != null">
+              Estimated time: {{ task.estimated_minutes }} min
+            </p>
             <p style="white-space: pre-wrap">{{ task.description }}</p>
             <br />
           </v-col>

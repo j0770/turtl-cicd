@@ -97,6 +97,7 @@ class TaskStudentSerializer(TaskSerializer):
             "description",
             "task_type",
             "difficulty",
+            "estimated_minutes",
             "acceptance_criteria",
             "done",
             "date_submitted",

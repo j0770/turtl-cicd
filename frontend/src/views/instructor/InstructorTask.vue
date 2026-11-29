@@ -22,6 +22,7 @@ import { ref, toRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import * as yup from 'yup'
+import { estimatedMinutesSchema } from '@/validation/estimatedMinutes'
 
 const props = defineProps<{
   classroomId: number
@@ -107,7 +108,8 @@ const schema = yup.object({
   title: yup.string().required('This field is required').max(50),
   description: yup.string().required('This field is required'),
   task_type: yup.string().required('This field is required'),
-  difficulty: yup.string().required('This field is required')
+  difficulty: yup.string().required('This field is required'),
+  estimated_minutes: estimatedMinutesSchema
 })
 const { handleSubmit } = useForm({ validationSchema: schema })
 
@@ -143,6 +145,10 @@ const { value: difficulty, errorMessage: difficultyError } = useField<string>(
   }
 )
 
+const { value: estimatedMinutes, errorMessage: estimatedMinutesError } = useField<
+  string | number | null
+>('estimated_minutes', {}, { validateOnValueUpdate: false })
+
 const selectDifficulty = [
   {
     title: 'Beginner',
@@ -177,6 +183,7 @@ const saveTask = handleSubmit(async (values) => {
   task.value.title = values.title
   task.value.description = values.description
   task.value.difficulty = values.difficulty
+  task.value.estimated_minutes = values.estimated_minutes
   task.value.task_type = values.task_type
 
   // Determine AcceptanceCriteria type
@@ -244,6 +251,7 @@ try {
       title.value = task.value.title
       description.value = task.value.description
       difficulty.value = task.value.difficulty
+      estimatedMinutes.value = task.value.estimated_minutes
       taskType.value = task.value.task_type
     })
     .catch((e) => {
@@ -281,6 +289,16 @@ try {
           v-model="description"
           :error-messages="descriptionError"
         ></v-textarea>
+        <v-text-field
+          v-model="estimatedMinutes"
+          label="Estimated time (minutes)"
+          type="number"
+          min="1"
+          step="1"
+          clearable
+          variant="underlined"
+          :error-messages="estimatedMinutesError"
+        />
         <v-row>
           <v-col>
             <v-select
