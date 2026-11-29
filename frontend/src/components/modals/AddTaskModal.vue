@@ -72,7 +72,7 @@ const addTask = handleSubmit(async (values) => {
       values.description,
       values.task_type,
       values.difficulty,
-      values.estimated_minutes
+      estimatedMinutesSchema.cast(values.estimated_minutes)
     )
     .then((classroom) => {
       if (!classroom) return

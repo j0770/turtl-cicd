@@ -183,7 +183,7 @@ const saveTask = handleSubmit(async (values) => {
   task.value.title = values.title
   task.value.description = values.description
   task.value.difficulty = values.difficulty
-  task.value.estimated_minutes = values.estimated_minutes
+  task.value.estimated_minutes = estimatedMinutesSchema.cast(values.estimated_minutes)
   task.value.task_type = values.task_type
 
   // Determine AcceptanceCriteria type
