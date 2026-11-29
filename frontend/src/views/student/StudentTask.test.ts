@@ -24,6 +24,11 @@ vi.mock('vue-router', async (importOriginal) => ({
   useRouter: () => ({})
 }))
 vi.mock('vue-toastification', () => ({ useToast: () => ({ error: vi.fn() }) }))
+vi.mock('vuetify/components', () => ({
+  VCheckbox: { template: '<div />' },
+  VForm: { template: '<form><slot /></form>' },
+  VRow: { template: '<div><slot /></div>' }
+}))
 
 describe('StudentTask estimated time', () => {
   it.each([
