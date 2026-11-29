@@ -59,6 +59,7 @@ export type TaskStudent = {
   done: boolean
   task_type: TaskType
   difficulty: TaskDifficulty
+  estimated_minutes: number | null
   acceptance_criteria: AcceptanceCriteriaStudent
 }
 

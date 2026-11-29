@@ -1,3 +1,4 @@
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from rules import is_authenticated
@@ -235,6 +236,9 @@ class Task(RulesModel):
         ADVANCED = "ADVANCED", _("Advanced")
 
     difficulty = models.CharField(choices=Difficulty.choices, max_length=12)
+    estimated_minutes = models.PositiveIntegerField(
+        blank=True, null=True, validators=[MinValueValidator(1)]
+    )
 
     # The acceptance criteria for this Task, meaning how the user can prove that they have completed the task
     acceptance_criteria = models.ForeignKey(

@@ -203,6 +203,7 @@ class TaskNewSerializer(WritableNestedModelSerializer):
             "description",
             "task_type",
             "difficulty",
+            "estimated_minutes",
             "acceptance_criteria",
             "project_id",
         ]
@@ -231,6 +232,7 @@ class TaskSerializer(WritableNestedModelSerializer):
             "description",
             "task_type",
             "difficulty",
+            "estimated_minutes",
             "acceptance_criteria",
         ]
         read_only_fields = ["id"]

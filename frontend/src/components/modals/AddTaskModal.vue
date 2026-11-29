@@ -6,6 +6,7 @@ import { useField, useForm, useResetForm } from 'vee-validate'
 import { ref } from 'vue'
 import { useToast } from 'vue-toastification'
 import * as yup from 'yup'
+import { estimatedMinutesSchema } from '@/validation/estimatedMinutes'
 import { useRouter } from 'vue-router'
 
 const showDialog = ref(false)
@@ -23,7 +24,8 @@ const schema = yup.object({
     .matches(/.*[a-zA-Z].*/, { message: 'The title should contain at least one letter' }),
   description: yup.string().required('This field is required'),
   task_type: yup.string().required('This field is required'),
-  difficulty: yup.string().required('This field is required')
+  difficulty: yup.string().required('This field is required'),
+  estimated_minutes: estimatedMinutesSchema
 })
 
 const props = defineProps<{
@@ -69,7 +71,8 @@ const addTask = handleSubmit(async (values) => {
       values.title,
       values.description,
       values.task_type,
-      values.difficulty
+      values.difficulty,
+      values.estimated_minutes
     )
     .then((classroom) => {
       if (!classroom) return
@@ -87,6 +90,10 @@ const addTask = handleSubmit(async (values) => {
     })
     .catch((e) => toast.error(e.message))
 })
+
+const { value: estimatedMinutes, errorMessage: estimatedMinutesError } = useField<
+  string | number | null
+>('estimated_minutes', {}, { validateOnValueUpdate: false })
 
 const selectDifficulty = [
   {
@@ -142,6 +149,16 @@ const selectTaskType = [
             v-model="description"
             :error-messages="descriptionError"
           ></v-textarea>
+          <v-text-field
+            v-model="estimatedMinutes"
+            label="Estimated time (minutes)"
+            type="number"
+            min="1"
+            step="1"
+            clearable
+            variant="underlined"
+            :error-messages="estimatedMinutesError"
+          />
           <v-row>
             <v-col>
               <v-select

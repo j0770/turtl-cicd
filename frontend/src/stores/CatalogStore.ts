@@ -30,6 +30,7 @@ export type Task = {
   description: string
   task_type: TaskType
   difficulty: TaskDifficulty
+  estimated_minutes: number | null
   acceptance_criteria: AcceptanceCriteria
 }
 
@@ -192,7 +193,8 @@ export const useCatalogStore = defineStore('catalog', () => {
     title: string,
     description: string,
     taskType: TaskType,
-    difficulty: TaskDifficulty
+    difficulty: TaskDifficulty,
+    estimatedMinutes: number | null = null
   ) {
     if (classroom.value === undefined) {
       throw new ClassroomNotLoadedError('Cannot add task: No classroom was loaded yet')
@@ -206,6 +208,7 @@ export const useCatalogStore = defineStore('catalog', () => {
         description: description,
         task_type: taskType,
         difficulty: difficulty,
+        estimated_minutes: estimatedMinutes,
         acceptance_criteria: {}
       })
     return updateClassroom(classroom.value.id, updatedClassroomData)
