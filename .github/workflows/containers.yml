@@ -70,7 +70,7 @@ jobs:
           trap 'docker logs frontend-smoke; docker rm -f frontend-smoke' EXIT
           curl --fail --insecure --retry 12 --retry-connrefused --retry-delay 2 https://localhost:8443/ --output frontend-smoke.html
           grep -q 'id="app"' frontend-smoke.html
-      - uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         id: syft
         with:
           syft-version: v1.56.0
@@ -194,7 +194,7 @@ jobs:
           digest_ref=$(jq -r --arg prefix "$IMAGE@" '.[0].RepoDigests[] | select(startswith($prefix))' evidence/image-inspect.json | head -n 1)
           test -n "$digest_ref"
           echo "DIGEST_REF=$digest_ref" >> "$GITHUB_ENV"
-      - uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         id: syft
         with:
           syft-version: v1.56.0
